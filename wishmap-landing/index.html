@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта желаний 2027</title>
+<meta name="claude:search" content="Мини-лендинг онлайн-тренинга по созданию карты желаний на 2027 год с блоком о ведущей Инессе Лефи. Тёмное звёздное небо, созвездие из девяти сфер карты, которые нажимаются и раскрывают подсказки, бежевые карточки с нумерацией, три тарифа в евро, вопросы, форма записи с согласием на обработку данных и политика конфиденциальности. Похоже на новогодний космический марафон или vision board воркшоп.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: тихая новогодняя ночь, бережный и красивый тренинг
+   IDEA карта желаний как созвездие: девять сфер жизни — девять звёзд, вы в центре
+   PICTURE звёздное небо на всю страницу и большое созвездие-карта на первом экране, звёзды нажимаются
+   COLOUR ночь #05070d и #02142a, тёмно-синий #0b2e5f, бежевый #e6ceb9 и крем #f5e8d4, золото #e8ce96
+   TYPE Montserrat: заголовки прописными светлым начертанием, текст 400/600
+   LAYOUT заголовок и кнопка сверху по центру, созвездие под ними во всю ширину; бежевые блоки с номерами ниже */
+:root{color-scheme:dark;--night:#05070d;--deep:#02142a;--navy:#0b2e5f;--beige:#e6ceb9;--cream:#f5e8d4;--gold:#e8ce96;--gold2:#cbb897;--white:#f6f4ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--night);color:var(--white);font:16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 10%,#14305e 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,#0b2e5f 0%,transparent 50%),linear-gradient(#02142a,#05070d 70%)}
+.sky svg{width:100%;height:100%}
+.tw{animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+h1,h2{font-weight:300;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7.4vw,92px)}
+h2{font-size:clamp(28px,4.2vw,52px);margin-bottom:36px}
+h3{font-size:18px;font-weight:600;margin:0 0 8px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;max-width:1180px;margin:0 auto;padding:20px max(5vw,16px) 0}
+.logo{font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;margin-right:auto;color:var(--gold)}
+nav a:not(.logo){text-decoration:none;font-size:15px;padding:10px 0;opacity:.85}
+nav a:not(.logo):hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hero{text-align:center;padding-top:clamp(36px,6vw,80px)}
+.date{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 22px;font-weight:600;margin-bottom:22px;max-width:100%;text-wrap:balance}
+.date span{white-space:nowrap}
+.lead{font-size:18px;max-width:40em;margin:22px auto 26px;color:#d9dce6}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:999px;border:0;background:linear-gradient(180deg,#f3dfaf,var(--gold2));color:var(--deep);font:700 16px Montserrat,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 28px rgba(232,206,150,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(232,206,150,.6)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.star:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.cons{position:relative;max-width:1000px;margin:clamp(28px,4vw,48px) auto 0;aspect-ratio:16/8}
+.cons svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.star{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:var(--white);cursor:pointer;display:grid;justify-items:center;gap:6px;padding:6px;font:600 14px Montserrat,sans-serif;min-width:44px;min-height:44px}
+.star i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.6),0 0 30px 8px rgba(232,206,150,.35);transition:transform .2s,box-shadow .2s}
+.star:hover i,.star[aria-pressed=true] i{transform:scale(1.5);box-shadow:0 0 14px 5px #fff,0 0 44px 14px rgba(232,206,150,.6)}
+.star[aria-pressed=true] span{color:var(--gold)}
+.star.me i{width:30px;height:30px;background:radial-gradient(#fff,var(--gold) 70%)}
+.star.me span{font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.hint{max-width:640px;margin:18px auto 0;min-height:4.8em;padding:16px 22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+.hint b{color:var(--gold);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+.light{background:var(--beige);color:var(--navy)}
+.light h2{color:var(--navy)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.nums li{background:var(--cream);border-radius:22px;padding:26px 24px;display:grid;grid-template-rows:auto 1fr;gap:12px}
+.nums .n{font-size:15px;font-weight:600;color:var(--navy);opacity:.6}
+.nums b{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.steps li{border-radius:22px;padding:26px 22px;background:rgba(11,46,95,.55);border:1px solid rgba(232,206,150,.25);backdrop-filter:blur(6px)}
+.steps .n{color:var(--gold);font-size:42px;font-weight:300;line-height:1;margin-bottom:14px;display:block}
+.steps p{color:#d2d6e2;margin:0}
+.plans .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.plan{background:var(--cream);color:var(--navy);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.plan.hot{position:relative;background:linear-gradient(160deg,#0b2e5f,#02142a);color:var(--white);border:2px solid var(--gold);box-shadow:0 0 50px rgba(232,206,150,.25);transform:translateY(-12px)}
+.plan.vip{background:var(--cream);border:2px solid var(--gold2)}
+.promise{font:italic 500 21px/1.25 "Cormorant Garamond",Georgia,serif;margin:0 0 4px;opacity:.95}
+.worth{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px;margin-top:6px}
+.worth s{font-size:20px;text-decoration-color:#c0392b;text-decoration-thickness:2px;opacity:.75;white-space:nowrap}
+.worth span{opacity:.7}
+.ck{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:12px}
+.ck li{position:relative;padding-left:30px;margin:0;line-height:1.4}
+.ck li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--gold2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2302142a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.ck li.gift::before{background-color:#e8b4a0}
+.ck b{display:block;font-weight:600}
+.ck em{display:block;font-style:normal;font-size:14px;opacity:.75;margin-top:2px}
+.save{font-size:14px;line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(232,206,150,.16);border:1px dashed rgba(232,206,150,.6);margin-bottom:16px}
+.plan.vip .save{background:rgba(11,46,95,.07);border-color:rgba(11,46,95,.3)}
+.seats{font-size:14px;font-weight:600;color:#8a5a1e;margin:-4px 0 14px}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.ex{padding:22px 22px 18px;border-radius:20px;border:1px solid rgba(232,206,150,.4);background:rgba(11,46,95,.45);backdrop-filter:blur(6px)}
+.ex b{display:block;color:var(--gold);font:italic 500 23px/1.2 "Cormorant Garamond",Georgia,serif;margin-bottom:6px}
+.ex p{margin:0;color:#d6d9e3;font-size:15px}
+.hint-early{margin:14px 0 0;color:var(--gold);font-size:15px}
+.giftbox{display:none;gap:6px}
+.giftbox.on{display:grid}
+@media(max-width:900px){.extras{grid-template-columns:minmax(0,1fr)}}
+.badge{position:absolute;top:-15px;left:30px;background:linear-gradient(180deg,#f3dfaf,var(--gold2));color:var(--deep);font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
+
+.tag{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.plan h3{font-size:22px;font-weight:600}
+.price{font-size:clamp(40px,5vw,56px);font-weight:300;line-height:1;white-space:nowrap;margin:6px 0}
+.plan.hot .price{color:var(--gold)}
+.plan ul{margin:6px 0 16px;padding-left:20px}
+.plan li{margin-bottom:6px}
+.plan .btn{margin-top:auto;align-self:start}
+.plan:not(.hot) .btn{background:var(--navy);color:var(--white);box-shadow:none}
+@media(max-width:980px){.plans .grid{grid-template-columns:minmax(0,1fr);max-width:560px}.plan.hot{transform:none;margin-top:10px}}
+.note{font-size:14px;opacity:.75;margin-top:20px}
+.glass{background:rgba(203,210,228,.82);color:var(--navy);border-radius:26px;padding:clamp(18px,3vw,36px);backdrop-filter:blur(10px)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+details{border-bottom:1px solid rgba(11,46,95,.25)}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:2.6em minmax(0,1fr) 24px;gap:8px;padding:16px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;text-align:center}
+details[open] summary::after{content:"–"}
+summary .n{opacity:.6;font-weight:400}
+details p{padding:0 32px 16px 2.6em;margin:0}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Montserrat,sans-serif;min-height:50px;padding:10px 16px;border:1px solid rgba(11,46,95,.35);border-radius:14px;background:#fff;color:var(--navy);width:100%}
+.err{color:#a3123a;font-size:14px;font-weight:600;min-height:1em}
+.small{font-size:14px;opacity:.8;margin:0}
+.done{display:none;gap:12px}
+.done.on{display:grid}
+.done pre{white-space:pre-wrap;background:#fff;border-radius:14px;padding:14px;margin:0;font:15px/1.5 Montserrat,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy);box-shadow:none}
+footer{border-top:1px solid rgba(255,255,255,.12)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:baseline}
+.about{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.portrait{margin:0;aspect-ratio:1;border-radius:50%;padding:0;overflow:hidden;border:1px solid rgba(232,206,150,.45);box-shadow:0 0 60px rgba(232,206,150,.18)}
+.portrait img,.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.about-text{color:#c9cdd9;max-width:36em;margin-bottom:24px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,56px)}
+.strip figure{margin:0;aspect-ratio:3/4;border-radius:20px;overflow:hidden}
+.about-lead{font-size:clamp(18px,1.8vw,21px);max-width:34em;color:#e4e6ee;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-bottom:28px;max-width:720px}
+.facts div{border-top:1px solid rgba(232,206,150,.5);padding-top:14px}
+.facts b{display:block;font-size:clamp(34px,3.6vw,48px);font-weight:300;line-height:1;color:var(--gold);white-space:nowrap}
+.facts span{font-size:15px;color:#d2d6e2}
+.hello{font:italic 500 clamp(40px,5vw,64px)/1 "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 18px;letter-spacing:.01em}
+.quote{position:relative;margin:4px 0 32px;padding:30px 30px 24px 66px;max-width:38em;border-radius:22px;background:linear-gradient(135deg,rgba(232,206,150,.14),rgba(11,46,95,.35));border:1px solid rgba(232,206,150,.35)}
+.quote::before{content:"«";position:absolute;left:18px;top:2px;font:italic 500 84px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold);opacity:.8}
+.quote p{font:italic 400 clamp(21px,2.1vw,27px)/1.3 "Cormorant Garamond",Georgia,serif;color:var(--cream);margin:0 0 12px}
+.quote cite{font-style:normal;font-size:14px;font-weight:600;color:var(--gold);letter-spacing:.04em}
+.quote cite::before{content:"— "}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45}
+.consent input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--navy)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+dialog{max-width:760px;width:calc(100% - 32px);max-height:86vh;border:1px solid var(--gold);border-radius:22px;background:var(--deep);color:var(--white);padding:0}
+dialog::backdrop{background:rgba(2,8,18,.75)}
+.doc{padding:28px clamp(20px,4vw,40px) 32px;overflow:auto;max-height:86vh}
+.doc h2{font-size:clamp(22px,3vw,30px);margin:0 40px 6px 0}
+.doc h3{font-size:16px;margin:22px 0 6px;color:var(--gold)}
+.doc p,.doc li{font-size:15px;color:#d6d9e3}
+.doc ul{padding-left:20px;margin:0 0 10px}
+.doc .upd{font-size:13px;opacity:.7}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--deep);color:var(--gold);font-size:22px;cursor:pointer}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;opacity:.8}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px;margin-inline:auto}.facts{grid-template-columns:minmax(0,1fr)}.quote{padding:62px 20px 20px}.quote::before{left:16px;top:4px;font-size:64px}}
+.gal-lead{color:#c9cdd9;max-width:40em;margin:-18px 0 32px;font-size:17px}
+.masonry{columns:3 260px;column-gap:14px}
+.masonry figure{position:relative;margin:0 0 14px;break-inside:avoid;border-radius:18px;overflow:hidden;background:#0b1a33}
+.masonry img{display:block;width:100%;height:auto;transition:transform .8s}
+.masonry figure:hover img{transform:scale(1.04)}
+.masonry figcaption{position:absolute;inset:auto 0 0;padding:36px 16px 12px;font-size:14px;font-weight:600;color:var(--cream);background:linear-gradient(transparent,rgba(2,20,42,.85))}
+@media(max-width:600px){.masonry{columns:2;column-gap:10px}.masonry figure{margin-bottom:10px;border-radius:12px}.masonry figcaption{font-size:12px;padding:28px 10px 8px}}
+@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a:not(.logo):not(:last-child){display:none}.nums,.steps,.plans .grid{grid-template-columns:minmax(0,1fr)}.cons{aspect-ratio:3/4}.star{font-size:12px}.star span{max-width:7em;text-align:center;line-height:1.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><svg id="sky" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000"></svg></div>
+
+<nav>
+  <a class="logo" href="#top">Карта желаний</a>
+  <a href="#for">Для кого</a>
+  <a href="#about">Об Инессе</a>
+  <a href="#how">Как проходит</a>
+  <a href="#plans">Тарифы</a>
+  <a href="#signup">Участвую</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="date"><span>10 января</span> · <span>11:00 по Киеву</span> · <span>17:00 по Бали</span></div>
+    <h1>Карта желаний<br>2027</h1>
+    <p class="lead">Я провожу тренинги по карте желаний больше 10 лет, и больше 90% желаний с карт моих участниц исполняется. За 2,5 часа онлайн-тренинга вы подведёте итоги прошлого года, поймёте, чего хотите на самом деле, и соберёте карту на 2027 год.</p>
+    <a class="btn" href="#plans">Участвую!</a>
+    <p class="hint-early">Запись до 31 декабря — шаблон карты и рабочий лист в подарок</p>
+
+    <div class="cons" id="cons">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+    </div>
+    <div class="hint" aria-live="polite"><b id="hintT">Девять сфер — девять звёзд</b><span id="hintD">Нажмите на звезду, чтобы узнать, что поместить в эту часть карты. В центре — вы.</span></div>
+  </div>
+</header>
+
+<section class="band light" id="for">
+  <div class="wrap">
+    <h2>Тренинг для вас, если хотите:</h2>
+    <ol class="nums">
+      <li><span class="n">01</span><p><b>Понять, чего хочется именно вам</b>, а не родным, коллегам и ленте</p></li>
+      <li><span class="n">02</span><p><b>Войти в 2027 с ясным образом года</b>, а не со списком дел из прошлого</p></li>
+      <li><span class="n">03</span><p><b>Навести порядок в главных сферах</b>: деньги, работа, здоровье, отношения, отдых</p></li>
+      <li><span class="n">04</span><p><b>Мечтать по-крупному</b> и разрешить себе желания, которые давно откладываете</p></li>
+      <li><span class="n">05</span><p><b>Каждое утро видеть свою цель</b> на красивой карте, которая вдохновляет</p></li>
+      <li><span class="n">06</span><p><b>Превратить мечты в шаги</b>: одно конкретное действие для каждой сферы</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <figure class="portrait"><img style="object-position:50% 12%;transform:scale(1.25);transform-origin:50% 25%" src="img/about.jpg" alt="Инесса Лефи, портрет в белом костюме"></figure>
+    <div>
+      <p class="hello">Я Инесса Лефи</p>
+      <p class="about-lead">Автор трансформационных программ, женский наставник, специалист по нейропсихологии, проводник духовных и телесных практик, мама пятерых сыновей.</p>
+      <p class="about-text">В своей работе я соединяю нейропсихологию, духовные знания и современные инструменты работы с мышлением, телом и эмоциональными состояниями. Провожу авторские программы, международные женские ретриты и сакральные путешествия — в Израиле, Франции, Австрии, ОАЭ и на Бали.</p>
+      <div class="facts">
+        <div><b>17+</b><span>лет практического опыта</span></div>
+        <div><b>10 000+</b><span>клиентских кейсов</span></div>
+        <div><b>90%+</b><span>желаний с карт участниц исполняется</span></div>
+      </div>
+      <blockquote class="quote"><p>Мне хочется, чтобы эти два с половиной часа стали для вас настоящей стратегической сессией с самой собой, дополненной красотой сакрального ритуала.</p><cite>Инесса Лефи</cite></blockquote>
+      <a class="btn" href="#plans">Хочу на тренинг</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Как проходит тренинг</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Подводим итоги</h3><p>Бережно прощаемся с 2026: что получилось, что забираем с собой, что оставляем.</p></li>
+      <li><span class="n">02</span><h3>Мечтаем</h3><p>Практики, которые помогают отделить свои желания от чужих. На выходе — список целей по сферам.</p></li>
+      <li><span class="n">03</span><h3>Собираем карту</h3><p>Подбираем образы, раскладываем по девяти секторам, подписываем желания в настоящем времени.</p></li>
+      <li><span class="n">04</span><h3>Делаем шаг</h3><p>Для каждой сферы — первое действие на январь, чтобы карта стала планом.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band plans" id="plans">
+  <div class="wrap">
+    <h2>Тарифы</h2>
+    <div class="grid">
+      <article class="plan">
+        <span class="tag">Тариф</span>
+        <h3>Участие</h3>
+        <p class="promise">Соберите свою карту на 2027 год вместе с группой</p>
+        <div class="price">29 €</div>
+        <ul class="ck">
+          <li>Тренинг 2,5 часа онлайн с Инессой</li>
+          <li>Практики, чтобы найти свои настоящие желания</li>
+          <li>Пошаговая сборка карты по девяти сферам</li>
+          <li>Сакральный ритуал запуска карты</li>
+        </ul>
+        <a class="btn" href="#signup" data-plan="Участие — 29 €">Выбрать</a>
+      </article>
+      <article class="plan hot">
+        <span class="badge">Выбирают чаще всего</span>
+        <span class="tag">Тариф</span>
+        <h3>Карта и ритуал</h3>
+        <p class="promise">Ваша карта и медитация, записанная лично для вас</p>
+        <div class="price">59 €</div>
+        <ul class="ck">
+          <li>Всё из тарифа «Участие»</li>
+          <li><b>Запись тренинга</b><em>вернуться к практикам в любой момент</em></li>
+          <li><b>Именная медитация на 2027 год</b><em>вы заполняете короткую анкету, а Инесса записывает медитацию, в которой обращается к вам по имени и проговаривает именно ваши желания</em></li>
+          <li><b>Чат поддержки до 31 января</b><em>сверяем первые шаги по карте, пока всё живо и тепло</em></li>
+        </ul>
+        <a class="btn" href="#signup" data-plan="Карта и ритуал — 59 €">Хочу этот тариф</a>
+      </article>
+      <article class="plan vip">
+        <span class="tag">Тариф</span>
+        <h3>Личная работа с Инессой</h3>
+        <p class="promise">Живой разговор с Инессой и медитация, созданная из него</p>
+        <div class="price">329 €</div>
+        <ul class="ck">
+          <li>Всё из тарифа «Карта и ритуал», кроме анкеты: медитацию заменяет личная</li>
+          <li><b>Личная консультация с Инессой, 30 минут</b><em>отдельно стоит 150 €</em></li>
+          <li><b>Личная медитация на 2027 год</b><em>не по анкете, а из того, что прозвучало на вашей консультации: глубже и точнее</em></li>
+          <li><b>Разбор вашей готовой карты</b><em>обратная связь от Инессы: что усилить, что убрать</em></li>
+        </ul>
+        <div class="seats">Мест немного: каждую консультацию Инесса проводит сама</div>
+        <a class="btn" href="#signup" data-plan="Личная работа с Инессой — 329 €">Хочу личную работу</a>
+      </article>
+    </div>
+    <div class="extras">
+      <div class="ex"><b>Бонус за раннюю запись</b><p>Запишитесь до 31 декабря и получите в подарок шаблон карты желаний и рабочий лист «Мои 9 сфер» в PDF, чтобы подготовиться к тренингу заранее.</p></div>
+      <div class="ex"><b>Подарите карту желаний</b><p>Участие можно оформить в подарок маме, сестре или подруге. Отметьте это в форме записи, и мы пришлём приглашение на её имя.</p></div>
+      <div class="ex"><b>Начать можно с малого</b><p>Выберите «Участие», а после тренинга повысьте тариф, доплатив только разницу.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="signup">
+  <div class="wrap two">
+    <div class="glass" id="faq">
+      <h2 style="font-size:clamp(26px,3vw,38px);margin-bottom:12px">Вопросы</h2>
+      <details open><summary><span class="n">01</span>Когда тренинг</summary><p>10 января 2027 года, в 11:00 по Киеву (17:00 по Бали). Тренинг идёт 2,5 часа онлайн.</p></details>
+      <details><summary><span class="n">02</span>Я не умею рисовать</summary><p>И не нужно. Карта собирается из готовых картинок, надписей и фото. Важнее честно решить, чего хочется.</p></details>
+      <details><summary><span class="n">03</span>Что понадобится</summary><p>Своё фото, где вы себе нравитесь, лист А2 или ватман, клей и ножницы. Можно собрать карту и в телефоне.</p></details>
+      <details><summary><span class="n">04</span>Чем отличаются тарифы</summary><p>«Участие» за 29 € — вся программа тренинга. «Карта и ритуал» за 59 € — плюс запись тренинга, медитация Инессы на 2027 год и чат поддержки до 31 января. «Личная работа с Инессой» за 329 € — плюс личная 30-минутная консультация (отдельно она стоит 150 €), ваша личная медитация на 2027 год и разбор готовой карты.</p></details>
+      <details><summary><span class="n">05</span>Можно повысить тариф позже</summary><p>Да, после тренинга можно перейти на любой старший тариф и доплатить только разницу.</p></details>
+    </div>
+    <div class="glass">
+      <h2 style="font-size:clamp(26px,3vw,38px);margin-bottom:18px">Участвую</h2>
+      <form id="f" novalidate>
+        <label for="name">Имя<input id="name" name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+        <label for="contact">Telegram или телефон<input id="contact" name="contact" autocomplete="tel" placeholder="@ник или +…"></label>
+        <label class="consent" for="gift"><input type="checkbox" id="gift" name="gift"><span>Это подарок</span></label>
+        <label class="giftbox" id="giftbox" for="gname">Кому дарите<input id="gname" name="gname" placeholder="Имя получательницы"></label>
+        <label for="plan">Тариф
+          <select id="plan" name="plan">
+            <option>Участие — 29 €</option>
+            <option selected>Карта и ритуал — 59 €</option>
+            <option>Личная работа с Инессой — 329 €</option>
+          </select>
+        </label>
+        <label class="consent" for="agree"><input type="checkbox" id="agree" name="agree"><span>Я даю <button type="button" class="linkbtn" data-doc="consentDoc">согласие на обработку персональных данных</button> и принимаю <button type="button" class="linkbtn" data-doc="privacyDoc">политику конфиденциальности</button></span></label>
+        <div class="err" id="err" aria-live="polite"></div>
+        <button class="btn" type="submit">Хочу участвовать</button>
+        <p class="small">Страница пока не отправляет заявки сама: появится готовый текст, его можно скопировать и отправить в Telegram.</p>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3>Заявка готова</h3>
+        <pre id="msg"></pre>
+        <div class="row">
+          <button class="btn" type="button" id="copy">Скопировать</button>
+          <button class="btn ghost" type="button" id="edit">Изменить</button>
+        </div>
+        <p class="small">Скопируйте текст и отправьте его в отдел заботы Инессы в Telegram: <a href="https://t.me/Inessalefibot" target="_blank" rel="noopener"><b>@Inessalefibot</b></a></p>
+        <a class="btn ghost" href="https://t.me/Inessalefibot" target="_blank" rel="noopener">Открыть отдел заботы</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="logo">Карта желаний 2027</span>
+    <span>Отдел заботы: <a href="https://t.me/Inessalefibot" target="_blank" rel="noopener">@Inessalefibot</a></span>
+    <span class="small">Инесса Лефи · 10 января, 11:00 по Киеву · онлайн</span>
+    <div class="legal"><button type="button" class="linkbtn" data-doc="privacyDoc">Политика конфиденциальности</button><button type="button" class="linkbtn" data-doc="consentDoc">Согласие на обработку персональных данных</button><span>© 2026 Инесса Лефи</span></div>
+  </div>
+</footer>
+
+<dialog id="privacyDoc" aria-labelledby="pdT"><div class="doc">
+  <button type="button" class="x" aria-label="Закрыть">×</button>
+  <h2 id="pdT">Политика конфиденциальности</h2>
+  <p class="upd">Редакция от 8 декабря 2026 года</p>
+  <h3>1. Общие положения</h3>
+  <p>Настоящая политика описывает, как Инесса Лефи (далее — Оператор) собирает, использует и защищает персональные данные пользователей сайта тренинга «Карта желаний 2027» (далее — Сайт). Используя Сайт и отправляя заявку, вы соглашаетесь с этой политикой.</p>
+  <h3>2. Какие данные мы получаем</h3>
+  <ul><li>имя или то, как к вам обращаться;</li><li>контакт для связи: ник в Telegram или номер телефона;</li><li>выбранный тариф;</li><li>сведения, которые вы сами сообщаете в переписке.</li></ul>
+  <p>Сайт не собирает платёжные данные. Оплата, если она проводится, идёт через платёжные сервисы по их собственным правилам.</p>
+  <h3>3. Зачем мы используем данные</h3>
+  <ul><li>чтобы связаться с вами и ответить на заявку;</li><li>чтобы записать вас на тренинг и консультацию и прислать материалы;</li><li>чтобы сообщать об изменениях в расписании тренинга.</li></ul>
+  <p>Рекламные рассылки мы отправляем только с вашего отдельного согласия.</p>
+  <h3>4. Правовые основания</h3>
+  <p>Мы обрабатываем данные на основании вашего согласия и для исполнения договора об участии в тренинге — в соответствии с применимым законодательством о защите персональных данных, включая Федеральный закон РФ № 152-ФЗ «О персональных данных» и Общий регламент ЕС по защите данных (GDPR) там, где он применяется.</p>
+  <h3>5. Хранение и защита</h3>
+  <p>Данные хранятся не дольше, чем нужно для целей из раздела 3, и не дольше 3 лет с последнего контакта, если закон не требует иного. Мы принимаем разумные организационные и технические меры, чтобы защитить данные от несанкционированного доступа, изменения и утраты.</p>
+  <h3>6. Передача третьим лицам</h3>
+  <p>Мы не продаём и не передаём ваши данные третьим лицам, кроме сервисов, без которых невозможно провести тренинг (мессенджеры, платформы видеосвязи, платёжные сервисы), и случаев, предусмотренных законом.</p>
+  <h3>7. Ваши права</h3>
+  <p>Вы можете запросить сведения о ваших данных, их исправление или удаление, ограничить обработку или отозвать согласие. Для этого напишите в отдел заботы Оператора в Telegram: @Inessalefibot. Мы ответим в течение 30 дней.</p>
+  <h3>8. Файлы cookie и хранилище браузера</h3>
+  <p>Сайт может сохранять черновик формы в хранилище вашего браузера, чтобы введённые данные не потерялись. Эти данные остаются на вашем устройстве и не передаются Оператору, пока вы сами не отправите заявку.</p>
+  <h3>9. Изменения политики</h3>
+  <p>Оператор может обновлять эту политику. Актуальная редакция всегда доступна на Сайте.</p>
+</div></dialog>
+
+<dialog id="consentDoc" aria-labelledby="cdT"><div class="doc">
+  <button type="button" class="x" aria-label="Закрыть">×</button>
+  <h2 id="cdT">Согласие на обработку персональных данных</h2>
+  <p class="upd">Редакция от 8 декабря 2026 года</p>
+  <p>Отмечая галочку в форме заявки, я свободно, своей волей и в своём интересе даю согласие Инессе Лефи (далее — Оператор) на обработку моих персональных данных на следующих условиях.</p>
+  <h3>Какие данные</h3>
+  <p>Имя, ник в Telegram или номер телефона, выбранный тариф, а также сведения, которые я сообщаю в переписке с Оператором.</p>
+  <h3>Цели обработки</h3>
+  <p>Связь со мной по заявке, запись на тренинг «Карта желаний 2027» и консультацию, отправка материалов и информации об участии.</p>
+  <h3>Действия с данными</h3>
+  <p>Сбор, запись, систематизация, хранение, уточнение, использование, передача сервисам, необходимым для проведения тренинга, обезличивание, блокирование и удаление — с использованием средств автоматизации и без них.</p>
+  <h3>Срок и отзыв</h3>
+  <p>Согласие действует до достижения целей обработки, но не дольше 3 лет, или до его отзыва. Я могу отозвать согласие в любой момент, написав в отдел заботы Оператора в Telegram: @Inessalefibot. После отзыва Оператор прекращает обработку и удаляет данные, если закон не требует их хранить.</p>
+  <p>Я подтверждаю, что ознакомилась с <button type="button" class="linkbtn" data-doc="privacyDoc">политикой конфиденциальности</button>.</p>
+</div></dialog>
+
+<script>
+{
+  // звёздное небо
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let sky = '';
+  for (let i = 0; i < 260; i++) {
+    const r = rnd() < .9 ? .6 + rnd() * 1.1 : 1.8 + rnd() * 1.2;
+    const tw = rnd() < .12 ? ` class="tw" style="animation-delay:${(rnd()*3.5).toFixed(2)}s"` : '';
+    sky += `<circle cx="${(rnd()*1600).toFixed(1)}" cy="${(rnd()*1000).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.35+rnd()*.65).toFixed(2)}"${tw}/>`;
+  }
+  document.getElementById('sky').innerHTML = sky;
+
+  // созвездие-карта
+  const S = [
+    {t:'Богатство', d:'Доход, покупки, финансовая подушка. Конкретика: сумма, вещь, интерьер.', p:[18,22], q:[22,14]},
+    {t:'Слава', d:'Признание и репутация: выступление, публикация, свой проект.', p:[50,10], q:[50,8]},
+    {t:'Любовь', d:'Отношения, какими вы их хотите видеть: пары, общие поездки, тёплые моменты.', p:[82,22], q:[78,14]},
+    {t:'Семья', d:'Дом, родные, традиции. Здесь же уют и место, где хочется жить.', p:[12,55], q:[18,46]},
+    {t:'Я', d:'Центр карты: ваше фото, где вы счастливы и себе нравитесь. Всё остальное — вокруг вас.', p:[50,50], q:[50,46], me:1},
+    {t:'Творчество и дети', d:'Хобби, новые навыки, детские планы и всё, что вы создаёте.', p:[88,55], q:[82,46]},
+    {t:'Знания', d:'Курсы, книги, языки. Например: «Читаю 24 книги за год».', p:[22,86], q:[22,80]},
+    {t:'Карьера', d:'Должность, своё дело, проекты, условия работы.', p:[50,90], q:[50,88]},
+    {t:'Путешествия', d:'Города и страны, куда вы поедете, и люди, которые помогают на пути.', p:[78,86], q:[78,80]}
+  ];
+  const E = [[0,1],[1,2],[0,3],[2,5],[3,6],[5,8],[6,7],[7,8],[4,0],[4,2],[4,6],[4,8],[4,1],[4,7]];
+  const cons = document.getElementById('cons'), lines = document.getElementById('lines');
+  cons.insertAdjacentHTML('beforeend', S.map((s,i)=>`<button type="button" class="star${s.me?' me':''}" data-i="${i}" aria-pressed="false"><i></i><span>${s.t}</span></button>`).join(''));
+  const btns = [...cons.querySelectorAll('.star')];
+  const place = () => {
+    const narrow = cons.clientWidth < 600;
+    btns.forEach((b,i)=>{const [x,y] = narrow ? S[i].q : S[i].p; b.style.left = x+'%'; b.style.top = y+'%';});
+    const W = cons.clientWidth, H = cons.clientHeight;
+    const pt = i => { const [x,y] = narrow ? S[i].q : S[i].p; return [x*W/100, y*H/100 - (narrow?0:0)]; };
+    lines.innerHTML = E.map(([a,b])=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const dash=(a===4||b===4)?' stroke-dasharray="3 6"':'';return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e8ce96" stroke-opacity=".45" stroke-width="1.2"${dash}/>`}).join('');
+  };
+  const ro = new ResizeObserver(place); ro.observe(cons);
+  const hT = document.getElementById('hintT'), hD = document.getElementById('hintD');
+  cons.addEventListener('click', e=>{
+    const b = e.target.closest('.star'); if(!b) return;
+    btns.forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    const s = S[+b.dataset.i]; hT.textContent = s.t; hD.textContent = s.d;
+  });
+
+  // документы
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-doc]');
+    if(t){const d=document.getElementById(t.dataset.doc);document.querySelectorAll('dialog[open]').forEach(x=>x.close());if(d&&d.showModal)d.showModal();return}
+    if(e.target.closest('.x'))e.target.closest('dialog').close();
+    else if(e.target.tagName==='DIALOG')e.target.close();
+  });
+  // форма
+  const f = document.getElementById('f'), done = document.getElementById('done'), msg = document.getElementById('msg'), err = document.getElementById('err'), sel = document.getElementById('plan');
+  document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{sel.value=a.dataset.plan}));
+  const KEY='wishmap-draft';
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.name)f.elements.name.value=d.name;if(d.contact)f.contact.value=d.contact;if([...sel.options].some(o=>o.value===d.plan))sel.value=d.plan}catch(e){}
+  const gb=document.getElementById('giftbox');document.getElementById('gift').addEventListener('change',e=>gb.classList.toggle('on',e.target.checked));
+  f.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify({name:f.elements.name.value,contact:f.contact.value,plan:sel.value}))}catch(e){}});
+  f.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name=f.elements.name.value.trim(), contact=f.contact.value.trim();
+    if(!name){err.textContent='Напишите, как к вам обращаться';f.elements.name.focus();return}
+    if(contact.length<4){err.textContent='Оставьте Telegram или телефон, чтобы мы ответили';f.contact.focus();return}
+    if(!document.getElementById('agree').checked){err.textContent='Подтвердите согласие на обработку персональных данных';document.getElementById('agree').focus();return}
+    err.textContent='';
+    const gift=document.getElementById('gift').checked, gname=document.getElementById('gname').value.trim();
+    msg.textContent=`Здравствуйте! Хочу на тренинг «Карта желаний 2027» (10 января, 11:00 по Киеву).\nИмя: ${name}\nКонтакт: ${contact}\nТариф: ${sel.value}`+(gift?`\nЭто подарок${gname?' для: '+gname:''}`:'');
+    f.style.display='none'; done.classList.add('on');
+  });
+  document.getElementById('edit').addEventListener('click',()=>{done.classList.remove('on');f.style.display='';});
+  const cp=document.getElementById('copy');
+  cp.addEventListener('click', async ()=>{
+    try{await navigator.clipboard.writeText(msg.textContent);cp.textContent='Скопировано'}catch(e){cp.textContent='Выделите текст вручную'}
+    setTimeout(()=>{cp.textContent='Скопировать'},2000);
+  });
+}
+</script>
+</body>
+</html>
